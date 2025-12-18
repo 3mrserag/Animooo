@@ -179,7 +179,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               
               Padding(
-                padding: const EdgeInsets.only(top: 60),
+                padding: const EdgeInsets.only(top: 70),
                 child: Center(
                   child: RichText(
                     text: TextSpan(
