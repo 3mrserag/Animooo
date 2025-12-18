@@ -1,0 +1,154 @@
+// Flutter example for the provided design (Animoo welcome screen)
+// Save this file as `lib/main.dart` in a new Flutter project.
+// Add the image to your project's assets (e.g. assets/animoo.png) and
+// update pubspec.yaml accordingly:
+//
+// flutter:
+//   assets:
+//     - assets/animoo.png
+//
+// Replace 'assets/animoo.png' with your actual asset filename.
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const AnimooApp());
+}
+
+class AnimooApp extends StatelessWidget {
+  const AnimooApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Animoo',
+      theme: ThemeData(
+        primarySwatch: Colors.blueGrey,
+        fontFamily: 'Roboto',
+      ),
+      home: const WelcomeScreen(),
+    );
+  }
+}
+
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Colors chosen to visually match the reference image
+    const backgroundColor = Colors.white;
+    const accentColor = Color(0xFF213640); // dark blue/grey
+    const accentLight = Color(0xFF6C8596);
+
+    return Scaffold(
+      backgroundColor: backgroundColor,
+      body: SafeArea(
+        child: Column(
+          children: [
+            // top-left paw icon
+            Align(
+              alignment: Alignment.topLeft,
+              child: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Icon(Icons.pets, color: accentColor, size: 28),
+              ),
+            ),
+
+            // main content centered
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // Logo image - use your asset here
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                    child: Image.asset(
+                      'assets/animoo.png', // <-- replace with your asset path
+                      width: 160,
+                      height: 160,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  // App name with a small paw as dot on the i (approximated)
+                  RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Anim',
+                          style: TextStyle(
+                              color: accentColor,
+                              fontSize: 36,
+                              fontWeight: FontWeight.w700),
+                        ),
+                        TextSpan(
+                          text: 'oo',
+                          style: TextStyle(
+                              color: accentLight,
+                              fontSize: 36,
+                              fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  // Subtitle line
+                  const Text(
+                    'Find, adopt, buy and sell',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Color(0xFF475569),
+                    ),
+                  ),
+
+                  const SizedBox(height: 28),
+
+                  // Get started button style matches reference
+                  ElevatedButton(
+                    onPressed: () {
+                      // TODO: navigate to next screen
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: accentColor,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 52, vertical: 16),
+                      elevation: 6,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14.0),
+                        side: BorderSide(color: Color(0xFFD6B27B), width: 2),
+                      ),
+                      textStyle: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    child: const Text('Get started'),
+                  ),
+                ],
+              ),
+            ),
+
+            // Bottom caption
+            Padding(
+              padding: const EdgeInsets.only(bottom: 18.0),
+              child: Text(
+                'Your Trusted Space for Pet Care',
+                style: TextStyle(
+                  color: accentColor,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
